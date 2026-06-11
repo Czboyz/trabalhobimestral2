@@ -1,56 +1,147 @@
-# Welcome to your Expo app 👋
+<h1 align="center">⚡ Pokédex Explorer</h1>
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+<p align="center">
+  Um catálogo interativo de Pokémon desenvolvido com React Native e Expo.
+</p>
 
-## Get started
+<p align="center">
+  <img alt="Expo SDK" src="https://img.shields.io/badge/Expo-SDK%2056-000020?style=for-the-badge&logo=expo&logoColor=white" />
+  <img alt="React Native" src="https://img.shields.io/badge/React%20Native-0.85-61DAFB?style=for-the-badge&logo=react&logoColor=white" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-6.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
+  <img alt="License" src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" />
+</p>
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## 📋 Sobre o Projeto
 
-2. Start the app
+O **Pokédex Explorer** foi desenvolvido como projeto prático da disciplina de Desenvolvimento Mobile com o objetivo de consolidar conceitos fundamentais de arquitetura mobile utilizando React Native e Expo. O aplicativo permite explorar Pokémon, visualizar detalhes individuais e gerenciar uma lista de favoritos utilizando gerenciamento de estado local e global.
 
-   ```bash
-   npx expo start
-   ```
+**Participante:** César Silva
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## ✨ Funcionalidades
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+| Funcionalidade              | Descrição                                                                |
+| --------------------------- | ------------------------------------------------------------------------ |
+| 📜 **Listagem de Pokémon**  | Exibe uma lista de Pokémon obtidos através da PokeAPI.                   |
+| 🔍 **Busca Dinâmica**       | Permite pesquisar Pokémon por nome em tempo real.                        |
+| 🧬 **Tela de Detalhes**     | Exibe informações detalhadas como imagem, altura e peso.                 |
+| ⭐ **Sistema de Favoritos** | Adiciona e remove Pokémon favoritos utilizando Context API e useReducer. |
+| ⏳ **Feedback Visual**      | Exibe indicadores de carregamento durante as requisições da API.         |
 
-## Get a fresh project
+---
 
-When you're ready, run:
+## 🛠️ Tecnologias
 
-```bash
-npm run reset-project
+- Expo ~56.0
+- React Native 0.85
+- React 19
+- TypeScript 6.0
+- React Navigation (Native Stack)
+- Context API
+- useReducer
+- PokeAPI
+
+---
+
+## 🏗️ Arquitetura
+
+```text
+src/
+├── contexts/
+│   └── FavoritesContext.tsx
+├── routes/
+│   └── index.tsx
+├── screens/
+│   ├── Home/
+│   │   └── index.tsx
+│   └── Details/
+│       └── index.tsx
+├── services/
+│   └── api.ts
+└── App.tsx
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Decisões de Design
 
-### Other setup steps
+- Context API + useReducer para gerenciamento global de favoritos.
+- useState para estados locais da interface.
+- useEffect para carregamento dos dados da API.
+- React Navigation para navegação entre telas.
+- Consumo de API REST pública utilizando Fetch API.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+---
 
-## Learn more
+## 🚀 Como Executar
 
-To learn more about developing your project with Expo, look at the following resources:
+### Pré-requisitos
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- Node.js (versão LTS recomendada)
+- Expo Go instalado no celular ou emulador Android/iOS
 
-## Join the community
+### Passo a Passo
 
-Join our community of developers creating universal apps.
+```bash
+# Clone o repositório
+git clone https://github.com/SEU-USUARIO/pokedex-explorer.git
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+# Entre na pasta
+cd pokedex-explorer
+
+# Instale as dependências
+npm install
+
+# Execute o projeto
+npx expo start
+```
+
+Com o servidor iniciado:
+
+| Comando | Ação               |
+| ------- | ------------------ |
+| a       | Abrir no Android   |
+| i       | Abrir no iOS       |
+| w       | Abrir no navegador |
+| QR Code | Abrir pelo Expo Go |
+
+---
+
+## 🌐 API
+
+Este projeto consome a PokeAPI, uma API pública e gratuita com informações sobre Pokémon.
+
+### Endpoints Utilizados
+
+```http
+GET /pokemon?limit=50
+```
+
+```http
+GET /pokemon/{name}
+```
+
+### Documentação
+
+https://pokeapi.co/docs/v2/
+
+---
+
+## 📚 Conceitos Aplicados
+
+- Consumo de API Externa
+- Navegação entre Telas
+- Passagem de Parâmetros
+- useState
+- useEffect
+- useReducer
+- Context API
+- Tratamento de Loading
+- Estruturação de Projeto React Native
+
+---
+
+## 📄 Licença
+
+Projeto desenvolvido para fins acadêmicos na FATEC como atividade prática da disciplina de Desenvolvimento Mobile.
